@@ -1,0 +1,454 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Palette */
+  --paper: #f5f0e8;
+  --sand: #e7dfd2;
+  --night: #15100e;
+  --pep: #a81c12;
+  --ink: #1b1512;
+  --mute: #6c6157;
+  --cream: #f3ece0;
+  --rule: #1b151220;
+
+  /* Extended Surface & Accent Tokens */
+  --red-surface: #931810;
+  --warm-white: #fbf8f3;
+  --terracotta: #c2603a;
+  --card-cream: #fbf3ea;
+  --header-glass: #a91c12bd;
+
+  /* Radii & Spacing */
+  --r: clamp(14px, 1.6vw, 24px);
+  --r2: clamp(10px, 1.1vw, 16px);
+  --gap: clamp(6px, 0.8vw, 12px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-clip: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-ink: cubic-bezier(0.55, 0.05, 0.25, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: "Geist", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+/* Textured Pepper Red Surface with Warm Cream Glitter Specks (.tex) */
+.tex {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='1' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .96 0 0 0 0 .94 0 0 0 0 .91 14 0 0 0 -9.75'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E") rgb(147, 24, 16);
+  background-repeat: repeat;
+  color: var(--cream);
+}
+
+/* Header Glassmorphism */
+.nv {
+  background: var(--header-glass);
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  border: 1px solid #ffd6c438;
+  box-shadow: #ffffff2e 0px 1px 0px 0px inset, #460a0599 0px 18px 40px -18px;
+  animation: navin 900ms var(--ease) 100ms both;
+}
+
+/* Rolling Link Micro-interaction (.rl) */
+.rl {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.rl > span {
+  grid-area: 1 / 1;
+  transition: transform 0.34s var(--ease);
+  will-change: transform;
+}
+
+.rl > span:last-child {
+  transform: translateY(115%);
+}
+
+a:hover .rl > span:first-child,
+a:focus-visible .rl > span:first-child,
+button:hover .rl > span:first-child,
+button:focus-visible .rl > span:first-child {
+  transform: translateY(-115%);
+}
+
+a:hover .rl > span:last-child,
+a:focus-visible .rl > span:last-child,
+button:hover .rl > span:last-child,
+button:focus-visible .rl > span:last-child {
+  transform: translateY(0%);
+}
+
+/* Animated Underline Link (.ul) */
+.ul {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s var(--ease);
+}
+
+.ul:hover,
+.ul:focus-visible {
+  background-size: 0% 1px;
+}
+
+/* Walk-in pulsing dot */
+.odot {
+  background: var(--terracotta);
+  border-radius: 50%;
+  box-shadow: #bf603820 0 0 0 6px;
+  animation: odot-pulse 2.4s ease-in-out infinite;
+}
+
+/* Opening Choreography Keyframes */
+@keyframes heroopen {
+  0% {
+    transform: scale(1.3);
+    clip-path: inset(22% 30% 30% 30% round 32px);
+  }
+  60% {
+    clip-path: inset(0% 0% 0% 0% round 0px);
+  }
+  100% {
+    transform: scale(1);
+    clip-path: inset(0% 0% 0% 0% round 0px);
+  }
+}
+
+@keyframes navin {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ink {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateX(-2%) skewX(-4deg);
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateX(0) skewX(0deg);
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+
+@keyframes upin {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bmk {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes odot-pulse {
+  0%,
+  100% {
+    box-shadow: #bf603820 0 0 0 4px;
+  }
+  50% {
+    box-shadow: #bf603838 0 0 0 9px;
+  }
+}
+
+@keyframes drift {
+  0% {
+    scale: 1;
+  }
+  100% {
+    scale: 1.07;
+  }
+}
+
+@keyframes par {
+  100% {
+    translate: 0px 16%;
+  }
+}
+
+@keyframes wipe {
+  0% {
+    clip-path: inset(10% 14% round 28px);
+    transform: scale(1.12);
+  }
+  100% {
+    clip-path: inset(0px);
+    transform: none;
+  }
+}
+
+@keyframes pxi {
+  0% {
+    translate: 0px -5%;
+  }
+  100% {
+    translate: 0px 5%;
+  }
+}
+
+/* Direct hero photo & scroll-driven motion matching reference */
+.hx > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation:
+    heroopen 2s cubic-bezier(0.76, 0, 0.24, 1) 0s 1 normal both,
+    drift 22s ease-in-out 2s infinite alternate;
+}
+
+@supports (animation-timeline: view()) {
+  .hx > img {
+    animation-name: heroopen, drift, par;
+    animation-duration: 2s, 22s, auto;
+    animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1), ease-in-out, linear;
+    animation-delay: 0s, 2s, 0s;
+    animation-iteration-count: 1, infinite, 1;
+    animation-direction: normal, alternate, normal;
+    animation-fill-mode: both, none, both;
+    animation-timeline: auto, auto, scroll(root);
+    animation-range: normal, normal, 0px 100vh;
+  }
+
+  .wipe img {
+    animation: wipe linear both;
+    animation-timeline: view();
+    animation-range: entry cover 45%;
+  }
+
+  .px img {
+    scale: 1.12;
+    animation: pxi linear both;
+    animation-timeline: view();
+  }
+}
+
+/* Card & button micro-interactions matching reference */
+.oc {
+  transition: transform 0.5s var(--ease), background-color 0.35s var(--ease);
+}
+
+.oc:hover {
+  transform: translateY(-4px);
+}
+
+.oc .oca {
+  transition: transform 0.45s var(--ease);
+}
+
+.oc:hover .oca {
+  transform: scale(1.06) rotate(-45deg);
+}
+
+.pbtn {
+  transition: transform 0.35s var(--ease), background-color 0.3s var(--ease);
+}
+
+.pbtn:hover {
+  transform: translateY(-2px);
+}
+
+/* Utility classes for opening choreography */
+.anim-heroopen {
+  animation: heroopen 2000ms var(--ease-clip) both;
+}
+
+.anim-shade {
+  animation: shade 1400ms ease 1000ms both;
+}
+
+.anim-ink {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 100%);
+  -webkit-mask-size: 220% 100%;
+  mask-size: 220% 100%;
+  animation: ink 2800ms var(--ease-ink) 1000ms both;
+}
+
+.anim-upin {
+  animation: upin 1100ms var(--ease-reveal) 1200ms both;
+}
+
+.anim-upin-delayed {
+  animation: upin 1100ms var(--ease-reveal) 1350ms both;
+}
+
+.anim-bmk {
+  animation: bmk 1400ms var(--ease-reveal) 200ms both;
+}
+
+/* Two-Layer Loading & Page Transition Curtain (.cur) */
+.cur {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.cur::before,
+.cur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateY(0);
+}
+
+.cur::before {
+  background: rgb(21, 16, 14);
+}
+
+.cur::after {
+  background: rgb(194, 96, 58);
+}
+
+.cur svg {
+  position: relative;
+  z-index: 1;
+  width: clamp(70px, 8vw, 110px);
+  height: auto;
+  color: rgb(251, 243, 234);
+}
+
+.cur.cur-in::after {
+  animation: cup 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.2s 1 normal forwards;
+}
+
+.cur.cur-in::before {
+  animation: cup 0.7s cubic-bezier(0.76, 0, 0.24, 1) 0.32s 1 normal forwards;
+}
+
+.cur.cur-in svg {
+  animation: curp 0.45s ease 0.05s 1 normal forwards;
+}
+
+@keyframes cup {
+  100% {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes curp {
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* Reduced Motion Overrides */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cur {
+    display: none !important;
+  }
+
+  .nv,
+  .hx > img,
+  .wipe img,
+  .px img,
+  .anim-heroopen,
+  .anim-shade,
+  .anim-ink,
+  .anim-upin,
+  .anim-upin-delayed,
+  .anim-bmk,
+  .odot {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    opacity: 1 !important;
+  }
+
+  .rl > span {
+    transition: none !important;
+  }
+
+  .rl > span:last-child {
+    display: none;
+  }
+
+  a:hover .rl > span:first-child,
+  a:focus-visible .rl > span:first-child,
+  button:hover .rl > span:first-child,
+  button:focus-visible .rl > span:first-child {
+    transform: none !important;
+  }
+}

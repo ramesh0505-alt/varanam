@@ -1,0 +1,11 @@
+{
+  "name": "varnam-kitchen-workspace",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm.cmd --prefix frontend run dev",
+    "build:frontend": "npm.cmd --prefix frontend run build",
+    "preview:frontend": "npm.cmd --prefix frontend run preview",
+    "dev:backend": "npm.cmd --prefix backend start",
+    "test:backend": "npm.cmd --prefix backend test"
+  }
+}

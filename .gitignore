@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+tsconfig.tsbuildinfo
+*.mp4
+
+# Replica & Playwright artifacts
+.replica/
+.playwright-report/
+test-results/
+
+# Environment & local
+.env
+.env.local
+.DS_Store
+Thumbs.db
